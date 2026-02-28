@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register and Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .form {
+            display: flex;
+            flex-direction: column;
+        }
+        .form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form input {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .form button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form button:hover {
+            background-color: #0056b3;
+        }
+        .switch {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .switch a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .switch a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="register-container">
+        <form class="form" id="register-form">
+            <h2>Register</h2>
+            <label for="register-username">Username</label>
+            <input type="text" id="register-username" placeholder="Enter username" required>
+
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" placeholder="Enter email" required>
+
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" placeholder="Enter password" required>
+
+            <button type="submit">Register</button>
+            <div class="switch">
+                Already have an account? <a href="#" id="show-login">Login</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="container" id="login-container" style="display: none;">
+        <form class="form" id="login-form">
+            <h2>Login</h2>
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Enter username" required>
+
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+            <div class="switch">
+                Don't have an account? <a href="#" id="show-register">Register</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const registerContainer = document.getElementById('register-container');
+        const loginContainer = document.getElementById('login-container');
+        const showLogin = document.getElementById('show-login');
+        const showRegister = document.getElementById('show-register');
+
+        showLogin.addEventListener('click', () => {
+            registerContainer.style.display = 'none';
+            loginContainer.style.display = 'block';
+        });
+
+        showRegister.addEventListener('click', () => {
+            loginContainer.style.display = 'none';
+            registerContainer.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
